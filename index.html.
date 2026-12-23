@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCEsupport</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 18px; background: #f5f6f8; }
+    #appBox { max-width: 420px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 10px; }
+    input { width: 100%; padding: 12px; margin: 8px 0; box-sizing: border-box; font-size: 16px; }
+    button { width: 100%; padding: 13px; background: #147a57; color: #fff; border: 0; border-radius: 6px; font-size: 16px; cursor: pointer; }
+    #statusMsg { font-size: 14px; color: #444; }
+  </style>
+</head>
+<body>
+  <div id="appBox">
+    <h2>SCEsupport</h2>
+    <p id="statusMsg">A aguardar login...</p>
+    <div id="loginBox">
+      <input id="loginEmail" type="email" value="scesupporth@gmail.com" placeholder="E-mail" />
+      <input id="loginPass" type="password" placeholder="Senha da conta" />
+      <button id="loginBtn" type="button">Entrar e ver fotos</button>
+    </div>
+  </div>
+  <script>
+    document.getElementById("loginBtn").addEventListener("click", function () {
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      const status = document.getElementById("statusMsg");
+      if (!email || !pass) {
+        status.textContent = "Preenche o e-mail e a senha da conta.";
+        return;
+      }
+      status.textContent = "A verificar credenciais...";
+    });
+  </script>
+</body>
+</html>
