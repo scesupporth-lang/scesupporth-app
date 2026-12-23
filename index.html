@@ -3,10 +3,198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SCEsupport</title>
+  <title>SCEsupporth — Sistema de Controlo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; background: #f4f6f9; color: #1f2937; }
+    .card { background: #fff; padding: 16px; border-radius: 10px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+    h1, h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    label { display: block; font-size: 0.85rem; margin-top: 8px; font-weight: bold; }
+    input, textarea, button { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 4px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 1rem; }
+    button { background: #0f766e; color: #fff; border: none; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    button.secondary { background: #475569; }
+    .hidden { display: none; }
+    .registro { border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 10px; }
+    .registro img { max-width: 100%; border-radius: 6px; margin-top: 6px; }
+    .status { font-size: 0.9rem; margin-top: 8px; color: #0f766e; }
+  </style>
 </head>
 <body>
-  <h2>SCEsupport</h2>
-  <p>A aguardar login...</p>
+
+  <div class="card" id="authCard">
+    <h1>SCEsupporth — Entrar</h1>
+    <label>Email</label>
+    <input type="email" id="email" placeholder="operador@scesupporth.co.mz" />
+    <label>Palavra-passe</label>
+    <input type="password" id="password" placeholder="••••••••" />
+    <button id="btnLogin">Entrar</button>
+    <div class="status" id="authStatus"></div>
+  </div>
+
+  <div class="hidden" id="appSection">
+    <div class="card">
+      <h1>Novo Registo — SCEsupporth</h1>
+      <button class="secondary" id="btnLogout">Terminar sessão</button>
+
+      <label>Código do cliente</label>
+      <input type="text" id="codigoCliente" placeholder="Ex: CLI-001" required />
+
+      <label>Nº de registo da dívida</label>
+      <input type="text" id="numDivida" placeholder="Ex: DIV-2026-01" />
+
+      <label>Telefone</label>
+      <input type="tel" id="telefone" placeholder="Ex: +258 84 000 0000" required />
+
+      <label>Valor solicitado (MZN)</label>
+      <input type="number" id="valor" placeholder="Ex: 2600" required />
+
+      <label>Data do empréstimo</label>
+      <input type="date" id="dataEmprestimo" />
+
+      <label>Data de vencimento</label>
+      <input type="date" id="dataVencimento" />
+
+      <label>Testemunhas</label>
+      <input type="text" id="testemunhas" placeholder="Nomes das testemunhas" />
+
+      <label>Garantia / Penhora e observações</label>
+      <textarea id="penhora" rows="3" placeholder="Descrição do bem em garantia"></textarea>
+
+      <label>Foto do contrato assinado</label>
+      <input type="file" id="fotoContrato" accept="image/*" capture="environment" />
+
+      <button id="btnGuardar">Guardar no Firebase</button>
+      <div class="status" id="appStatus"></div>
+    </div>
+
+    <div class="card">
+      <h2>Registos guardados</h2>
+      <div id="listaRegistos">A carregar...</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    // Substitui apiKey e appId pelos valores reais da consola Firebase do projeto scesupporth-7a889
+    const firebaseConfig = {
+      apiKey: "COLE_AQUI_A_API_KEY",
+      authDomain: "scesupporth-7a889.firebaseapp.com",
+      projectId: "scesupporth-7a889",
+      storageBucket: "scesupporth-7a889.appspot.com",
+      messagingSenderId: "COLE_AQUI_SENDER_ID",
+      appId: "COLE_AQUI_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    const authCard = document.getElementById("authCard");
+    const appSection = document.getElementById("appSection");
+    const authStatus = document.getElementById("authStatus");
+    const appStatus = document.getElementById("appStatus");
+    const listaRegistos = document.getElementById("listaRegistos");
+
+    document.getElementById("btnLogin").addEventListener("click", async () => {
+      authStatus.textContent = "A autenticar...";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("email").value.trim(),
+          document.getElementById("password").value
+        );
+        authStatus.textContent = "";
+      } catch (err) {
+        authStatus.textContent = "Erro no login: " + err.message;
+      }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authCard.classList.add("hidden");
+        appSection.classList.remove("hidden");
+        carregarRegistos();
+      } else {
+        authCard.classList.remove("hidden");
+        appSection.classList.add("hidden");
+      }
+    });
+
+    document.getElementById("btnGuardar").addEventListener("click", async () => {
+      const codigoCliente = document.getElementById("codigoCliente").value.trim();
+      const telefone = document.getElementById("telefone").value.trim();
+      const valor = Number(document.getElementById("valor").value);
+      const ficheiro = document.getElementById("fotoContrato").files[0];
+
+      if (!codigoCliente || !telefone || !valor) {
+        appStatus.textContent = "Preencha código, telefone e valor.";
+        return;
+      }
+
+      appStatus.textContent = "A enviar dados...";
+      try {
+        let fotoUrl = "";
+        if (ficheiro) {
+          const caminho = `contratos/${auth.currentUser.uid}/${Date.now()}_${ficheiro.name}`;
+          const storageRef = ref(storage, caminho);
+          await uploadBytes(storageRef, ficheiro);
+          fotoUrl = await getDownloadURL(storageRef);
+        }
+
+        await addDoc(collection(db, "clientes_scesupporth"), {
+          codigoCliente,
+          numDivida: document.getElementById("numDivida").value.trim(),
+          telefone,
+          valor,
+          dataEmprestimo: document.getElementById("dataEmprestimo").value,
+          dataVencimento: document.getElementById("dataVencimento").value,
+          testemunhas: document.getElementById("testemunhas").value.trim(),
+          penhora: document.getElementById("penhora").value.trim(),
+          fotoUrl,
+          criadoPor: auth.currentUser.email,
+          criadoEm: serverTimestamp()
+        });
+
+        appStatus.textContent = "Registo guardado com sucesso.";
+        document.getElementById("fotoContrato").value = "";
+        carregarRegistos();
+      } catch (err) {
+        appStatus.textContent = "Erro ao guardar: " + err.message;
+      }
+    });
+
+    async function carregarRegistos() {
+      listaRegistos.innerHTML = "A carregar...";
+      try {
+        const q = query(collection(db, "clientes_scesupporth"), orderBy("criadoEm", "desc"));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          listaRegistos.innerHTML = "Sem registos ainda.";
+          return;
+        }
+        listaRegistos.innerHTML = "";
+        snap.forEach((doc) => {
+          const d = doc.data();
+          const div = document.createElement("div");
+          div.className = "registro";
+          div.innerHTML = `
+            <strong>${d.codigoCliente || ""}</strong> — ${d.valor || 0} MZN<br/>
+            Tel: ${d.telefone || ""} | Dívida: ${d.numDivida || "-"}<br/>
+            Vencimento: ${d.dataVencimento || "-"} | Penhora: ${d.penhora || "-"}
+            ${d.fotoUrl ? `<br/><img src="${d.fotoUrl}" alt="Contrato assinado" />` : ""}
+          `;
+          listaRegistos.appendChild(div);
+        });
+      } catch (err) {
+        listaRegistos.innerHTML = "Erro ao listar: " + err.message;
+      }
+    }
+  </script>
 </body>
 </html>
