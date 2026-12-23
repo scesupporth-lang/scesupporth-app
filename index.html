@@ -5,71 +5,212 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SCEsupporth — Sistema de Controlo</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 16px; background: #f4f6f9; color: #1f2937; }
-    .card { background: #fff; padding: 16px; border-radius: 10px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
-    h1, h2 { margin: 0 0 10px; font-size: 1.15rem; }
-    label { display: block; font-size: 0.85rem; margin-top: 8px; font-weight: bold; }
-    input, textarea, button { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 4px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 1rem; }
-    button { background: #0f766e; color: #fff; border: none; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --border: #cbd5e1;
+      --danger: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.25rem; }
+    h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    .sub { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      margin-top: 4px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    button {
+      margin-top: 14px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--brand-dark); }
     button.secondary { background: #475569; }
+
     .hidden { display: none; }
-    .registro { border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 10px; }
-    .registro img { max-width: 100%; border-radius: 6px; margin-top: 6px; }
-    .status { font-size: 0.9rem; margin-top: 8px; color: #0f766e; }
+
+    .status {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--brand);
+      word-break: break-word;
+    }
+
+    .status.erro { color: var(--danger); }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .topbar button {
+      width: auto;
+      margin-top: 0;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .registro {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 12px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .registro img {
+      display: block;
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
+  <div class="container">
 
-  <div class="card" id="authCard">
-    <h1>SCEsupporth — Entrar</h1>
-    <label>Email</label>
-    <input type="email" id="email" placeholder="operador@scesupporth.co.mz" />
-    <label>Palavra-passe</label>
-    <input type="password" id="password" placeholder="••••••••" />
-    <button id="btnLogin">Entrar</button>
-    <div class="status" id="authStatus"></div>
-  </div>
+    <!-- LOGIN -->
+    <section class="card" id="authCard">
+      <h1>SCEsupporth</h1>
+      <p class="sub">Sistema de Controlo — Entrar na conta</p>
 
-  <div class="hidden" id="appSection">
-    <div class="card">
-      <h1>Novo Registo — SCEsupporth</h1>
-      <button class="secondary" id="btnLogout">Terminar sessão</button>
+      <label for="email">Email</label>
+      <input type="email" id="email" autocomplete="username" placeholder="scesupporth@gmail.com" />
 
-      <label>Código do cliente</label>
-      <input type="text" id="codigoCliente" placeholder="Ex: CLI-001" required />
+      <label for="password">Palavra-passe</label>
+      <input type="password" id="password" autocomplete="current-password" placeholder="••••••••" />
 
-      <label>Nº de registo da dívida</label>
-      <input type="text" id="numDivida" placeholder="Ex: DIV-2026-01" />
+      <button id="btnLogin" type="button">Entrar</button>
+      <div class="status" id="authStatus"></div>
+    </section>
 
-      <label>Telefone</label>
-      <input type="tel" id="telefone" placeholder="Ex: +258 84 000 0000" required />
+    <!-- APLICAÇÃO -->
+    <section class="hidden" id="appSection">
+      <div class="card">
+        <div class="topbar">
+          <div>
+            <h1>Novo Registo</h1>
+            <div class="sub" id="userLabel" style="margin:0;"></div>
+          </div>
+          <button class="secondary" id="btnLogout" type="button">Sair</button>
+        </div>
 
-      <label>Valor solicitado (MZN)</label>
-      <input type="number" id="valor" placeholder="Ex: 2600" required />
+        <form id="formRegisto">
+          <div class="grid-2">
+            <div>
+              <label for="codigoCliente">Código do cliente</label>
+              <input type="text" id="codigoCliente" placeholder="Ex: CLI-001" required />
+            </div>
+            <div>
+              <label for="numDivida">Nº de registo da dívida</label>
+              <input type="text" id="numDivida" placeholder="Ex: DIV-2026-01" />
+            </div>
+          </div>
 
-      <label>Data do empréstimo</label>
-      <input type="date" id="dataEmprestimo" />
+          <div class="grid-2">
+            <div>
+              <label for="telefone">Telefone</label>
+              <input type="tel" id="telefone" placeholder="Ex: +258 84 000 0000" required />
+            </div>
+            <div>
+              <label for="valor">Valor solicitado (MZN)</label>
+              <input type="number" id="valor" min="1" step="any" placeholder="Ex: 2600" required />
+            </div>
+          </div>
 
-      <label>Data de vencimento</label>
-      <input type="date" id="dataVencimento" />
+          <div class="grid-2">
+            <div>
+              <label for="dataEmprestimo">Data do empréstimo</label>
+              <input type="date" id="dataEmprestimo" />
+            </div>
+            <div>
+              <label for="dataVencimento">Data de vencimento</label>
+              <input type="date" id="dataVencimento" />
+            </div>
+          </div>
 
-      <label>Testemunhas</label>
-      <input type="text" id="testemunhas" placeholder="Nomes das testemunhas" />
+          <label for="testemunhas">Testemunhas</label>
+          <input type="text" id="testemunhas" placeholder="Nomes das testemunhas" />
 
-      <label>Garantia / Penhora e observações</label>
-      <textarea id="penhora" rows="3" placeholder="Descrição do bem em garantia"></textarea>
+          <label for="penhora">Garantia / Penhora e observações</label>
+          <textarea id="penhora" rows="3" placeholder="Descrição do bem em garantia e confirmação do contrato"></textarea>
 
-      <label>Foto do contrato assinado</label>
-      <input type="file" id="fotoContrato" accept="image/*" capture="environment" />
+          <label for="fotoContrato">Foto do contrato assinado</label>
+          <input type="file" id="fotoContrato" accept="image/*" capture="environment" />
 
-      <button id="btnGuardar">Guardar no Firebase</button>
-      <div class="status" id="appStatus"></div>
-    </div>
+          <button id="btnGuardar" type="submit">Guardar no Firebase</button>
+          <div class="status" id="appStatus"></div>
+        </form>
+      </div>
 
-    <div class="card">
-      <h2>Registos guardados</h2>
-      <div id="listaRegistos">A carregar...</div>
-    </div>
+      <div class="card">
+        <div class="topbar">
+          <h2 style="margin:0;">Registos guardados</h2>
+          <button class="secondary" id="btnAtualizar" type="button">Atualizar</button>
+        </div>
+        <div id="listaRegistos">A carregar...</div>
+      </div>
+    </section>
+
   </div>
 
   <script type="module">
@@ -78,14 +219,16 @@
     import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
-    // Substitui apiKey e appId pelos valores reais da consola Firebase do projeto scesupporth-7a889
-   const firebaseConfig = {
-      apiKey: "COLE_AQUI_A_API_KEY",
+    // ÚNICO CAMPO A TROCAR: cole a sua apiKey (começa por AIza...) entre as aspas
+    const FIREBASE_API_KEY = "COLE_AQUI_A_API_KEY";
+
+    const firebaseConfig = {
+      apiKey: FIREBASE_API_KEY,
       authDomain: "scesupporth-7a889.firebaseapp.com",
       projectId: "scesupporth-7a889",
-      storageBucket: "scesupporth-7a889.appspot.com",
-      messagingSenderId: "COLE_AQUI_SENDER_ID",
-      appId: "COLE_AQUI_APP_ID"
+      storageBucket: "scesupporth-7a889.firebasestorage.app",
+      messagingSenderId: "295611424118",
+      appId: "1:295611424118:web:d548ff87cbff1ece7d2e57"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -97,26 +240,47 @@
     const appSection = document.getElementById("appSection");
     const authStatus = document.getElementById("authStatus");
     const appStatus = document.getElementById("appStatus");
+    const userLabel = document.getElementById("userLabel");
     const listaRegistos = document.getElementById("listaRegistos");
+    const formRegisto = document.getElementById("formRegisto");
+
+    function setStatus(el, msg, isError = false) {
+      el.textContent = msg;
+      el.classList.toggle("erro", isError);
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
 
     document.getElementById("btnLogin").addEventListener("click", async () => {
-      authStatus.textContent = "A autenticar...";
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!FIREBASE_API_KEY || FIREBASE_API_KEY.startsWith("COLE_AQUI")) {
+        setStatus(authStatus, "Falta colar a FIREBASE_API_KEY no index.html.", true);
+        return;
+      }
+
+      setStatus(authStatus, "A autenticar...");
       try {
-        await signInWithEmailAndPassword(
-          auth,
-          document.getElementById("email").value.trim(),
-          document.getElementById("password").value
-        );
-        authStatus.textContent = "";
+        await signInWithEmailAndPassword(auth, email, password);
+        setStatus(authStatus, "");
       } catch (err) {
-        authStatus.textContent = "Erro no login: " + err.message;
+        setStatus(authStatus, "Erro no login: " + err.message, true);
       }
     });
 
     document.getElementById("btnLogout").addEventListener("click", () => signOut(auth));
+    document.getElementById("btnAtualizar").addEventListener("click", carregarRegistos);
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        userLabel.textContent = "Sessão: " + (user.email || "");
         authCard.classList.add("hidden");
         appSection.classList.remove("hidden");
         carregarRegistos();
@@ -126,22 +290,25 @@
       }
     });
 
-    document.getElementById("btnGuardar").addEventListener("click", async () => {
+    formRegisto.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
       const codigoCliente = document.getElementById("codigoCliente").value.trim();
       const telefone = document.getElementById("telefone").value.trim();
       const valor = Number(document.getElementById("valor").value);
       const ficheiro = document.getElementById("fotoContrato").files[0];
 
       if (!codigoCliente || !telefone || !valor) {
-        appStatus.textContent = "Preencha código, telefone e valor.";
+        setStatus(appStatus, "Preencha código, telefone e valor.", true);
         return;
       }
 
-      appStatus.textContent = "A enviar dados...";
+      setStatus(appStatus, "A enviar dados...");
       try {
         let fotoUrl = "";
         if (ficheiro) {
-          const caminho = `contratos/${auth.currentUser.uid}/${Date.now()}_${ficheiro.name}`;
+          const nomeSeguro = ficheiro.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const caminho = `contratos/${auth.currentUser.uid}/${Date.now()}_${nomeSeguro}`;
           const storageRef = ref(storage, caminho);
           await uploadBytes(storageRef, ficheiro);
           fotoUrl = await getDownloadURL(storageRef);
@@ -161,38 +328,42 @@
           criadoEm: serverTimestamp()
         });
 
-        appStatus.textContent = "Registo guardado com sucesso.";
-        document.getElementById("fotoContrato").value = "";
+        setStatus(appStatus, "Registo guardado com sucesso.");
+        formRegisto.reset();
         carregarRegistos();
       } catch (err) {
-        appStatus.textContent = "Erro ao guardar: " + err.message;
+        setStatus(appStatus, "Erro ao guardar: " + err.message, true);
       }
     });
 
     async function carregarRegistos() {
-      listaRegistos.innerHTML = "A carregar...";
+      listaRegistos.textContent = "A carregar...";
       try {
         const q = query(collection(db, "clientes_scesupporth"), orderBy("criadoEm", "desc"));
         const snap = await getDocs(q);
+
         if (snap.empty) {
-          listaRegistos.innerHTML = "Sem registos ainda.";
+          listaRegistos.textContent = "Sem registos ainda.";
           return;
         }
+
         listaRegistos.innerHTML = "";
-        snap.forEach((doc) => {
-          const d = doc.data();
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
           const div = document.createElement("div");
           div.className = "registro";
           div.innerHTML = `
-            <strong>${d.codigoCliente || ""}</strong> — ${d.valor || 0} MZN<br/>
-            Tel: ${d.telefone || ""} | Dívida: ${d.numDivida || "-"}<br/>
-            Vencimento: ${d.dataVencimento || "-"} | Penhora: ${d.penhora || "-"}
-            ${d.fotoUrl ? `<br/><img src="${d.fotoUrl}" alt="Contrato assinado" />` : ""}
+            <strong>${escapeHtml(d.codigoCliente || "")}</strong> — ${Number(d.valor || 0)} MZN<br/>
+            Tel: ${escapeHtml(d.telefone || "")} | Dívida: ${escapeHtml(d.numDivida || "-")}<br/>
+            Empréstimo: ${escapeHtml(d.dataEmprestimo || "-")} | Vencimento: ${escapeHtml(d.dataVencimento || "-")}<br/>
+            Testemunhas: ${escapeHtml(d.testemunhas || "-")}<br/>
+            Penhora: ${escapeHtml(d.penhora || "-")}
+            ${d.fotoUrl ? `<img src="${escapeHtml(d.fotoUrl)}" alt="Contrato assinado" />` : ""}
           `;
           listaRegistos.appendChild(div);
         });
       } catch (err) {
-        listaRegistos.innerHTML = "Erro ao listar: " + err.message;
+        listaRegistos.textContent = "Erro ao listar: " + err.message;
       }
     }
   </script>
