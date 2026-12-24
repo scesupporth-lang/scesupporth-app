@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SCEsupporth — Sistema de Controlo</title>
+  <title>SCEsupporth — Cadastro Completo</title>
   <style>
     :root {
       --bg: #f3f5f8;
@@ -26,10 +26,7 @@
       color: var(--ink);
     }
 
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-    }
+    .container { max-width: 720px; margin: 0 auto; }
 
     .card {
       background: var(--card);
@@ -40,8 +37,8 @@
     }
 
     h1 { margin: 0 0 6px; font-size: 1.25rem; }
-    h2 { margin: 0 0 12px; font-size: 1.05rem; }
-    .sub { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+    h2 { margin: 16px 0 8px; font-size: 1.05rem; color: var(--brand-dark); }
+    .sub { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
 
     .grid-2 {
       display: grid;
@@ -49,25 +46,41 @@
       gap: 10px;
     }
 
-    @media (max-width: 520px) {
-      .grid-2 { grid-template-columns: 1fr; }
+    .grid-videos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2, .grid-videos { grid-template-columns: 1fr; }
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
     }
 
     label {
       display: block;
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 0.85rem;
       font-weight: 600;
     }
 
+    .box label { margin-top: 0; }
+
     input, textarea, button {
       width: 100%;
       margin-top: 4px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-family: inherit;
+      background: #fff;
     }
 
     button {
@@ -81,6 +94,7 @@
 
     button:hover { background: var(--brand-dark); }
     button.secondary { background: #475569; }
+    button.small { width: auto; margin-top: 8px; padding: 7px 12px; font-size: 0.85rem; }
 
     .hidden { display: none; }
 
@@ -102,11 +116,16 @@
       margin-bottom: 10px;
     }
 
-    .topbar button {
-      width: auto;
-      margin-top: 0;
-      padding: 8px 12px;
-      font-size: 0.85rem;
+    .topbar button { width: auto; margin-top: 0; padding: 8px 12px; font-size: 0.85rem; }
+
+    canvas.assinatura {
+      width: 100%;
+      height: 190px;
+      border: 1.5px dashed var(--brand);
+      border-radius: 10px;
+      background: #fff;
+      touch-action: none;
+      margin-top: 6px;
     }
 
     .registro {
@@ -118,58 +137,157 @@
     }
 
     .registro img {
-      display: block;
+      display: inline-block;
       max-width: 100%;
       border-radius: 8px;
+      margin-top: 6px;
+    }
+
+    .links-video {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-top: 8px;
+    }
+
+    .links-video a {
+      font-size: 0.84rem;
+      color: var(--brand-dark);
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <div class="container">
 
-    <!-- LOGIN -->
     <section class="card" id="authCard">
       <h1>SCEsupporth</h1>
-      <p class="sub">Sistema de Controlo — Entrar na conta</p>
-
+      <p class="sub">Sistema de Controlo — Entrar</p>
       <label for="email">Email</label>
       <input type="email" id="email" autocomplete="username" placeholder="scesupporth@gmail.com" />
-
       <label for="password">Palavra-passe</label>
       <input type="password" id="password" autocomplete="current-password" placeholder="••••••••" />
-
       <button id="btnLogin" type="button">Entrar</button>
       <div class="status" id="authStatus"></div>
     </section>
 
-    <!-- APLICAÇÃO -->
     <section class="hidden" id="appSection">
       <div class="card">
         <div class="topbar">
           <div>
-            <h1>Novo Registo</h1>
+            <h1>Cadastro Completo — SCEsupporth</h1>
             <div class="sub" id="userLabel" style="margin:0;"></div>
           </div>
           <button class="secondary" id="btnLogout" type="button">Sair</button>
         </div>
 
-        <form id="formRegisto">
+        <form id="formCadastro">
+          <h2>1. Identificação e Contactos do Cliente</h2>
           <div class="grid-2">
+            <div>
+              <label for="numeroBI">Número de BI</label>
+              <input type="text" id="numeroBI" placeholder="Ex: 110100123456A" required />
+            </div>
             <div>
               <label for="codigoCliente">Código do cliente</label>
               <input type="text" id="codigoCliente" placeholder="Ex: CLI-001" required />
-            </div>
-            <div>
-              <label for="numDivida">Nº de registo da dívida</label>
-              <input type="text" id="numDivida" placeholder="Ex: DIV-2026-01" />
             </div>
           </div>
 
           <div class="grid-2">
             <div>
-              <label for="telefone">Telefone</label>
+              <label for="nomeCompleto">Nome completo</label>
+              <input type="text" id="nomeCompleto" placeholder="Ex: João Manuel" required />
+            </div>
+            <div>
+              <label for="apelido">Apelido</label>
+              <input type="text" id="apelido" placeholder="Ex: Mucavele" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="dataNascimento">Data de nascimento</label>
+              <input type="date" id="dataNascimento" required />
+            </div>
+            <div>
+              <label for="naturalidade">Naturalidade</label>
+              <input type="text" id="naturalidade" placeholder="Província / Distrito" required />
+            </div>
+          </div>
+
+          <label for="localResidencia">Local onde a pessoa vive (residência)</label>
+          <input type="text" id="localResidencia" placeholder="Bairro, quarteirão, ponto de referência" required />
+
+          <div class="grid-2">
+            <div>
+              <label for="telefone">Número de telefone principal</label>
               <input type="tel" id="telefone" placeholder="Ex: +258 84 000 0000" required />
+            </div>
+            <div>
+              <label for="telefoneAlternativo">Número alternativo</label>
+              <input type="tel" id="telefoneAlternativo" placeholder="Ex: +258 87 000 0000" />
+            </div>
+          </div>
+
+          <h2>2. Fotos em Tempo Real (BI, Pessoa e Contrato)</h2>
+          <div class="grid-2">
+            <div class="box">
+              <label for="fotoBIFrente">Foto do BI — Frente</label>
+              <input type="file" id="fotoBIFrente" accept="image/*" capture="environment" required />
+            </div>
+            <div class="box">
+              <label for="fotoBIVerso">Foto do BI — Verso (atrás)</label>
+              <input type="file" id="fotoBIVerso" accept="image/*" capture="environment" required />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="box">
+              <label for="fotoPessoaComBI">Foto pessoal segurando o BI</label>
+              <input type="file" id="fotoPessoaComBI" accept="image/*" capture="user" required />
+            </div>
+            <div class="box">
+              <label for="fotoContrato">Foto do contrato assinado</label>
+              <input type="file" id="fotoContrato" accept="image/*" capture="environment" required />
+            </div>
+          </div>
+
+          <h2>3. Assinatura do Cliente</h2>
+          <canvas class="assinatura" id="canvasAssinatura" width="640" height="190"></canvas>
+          <button class="secondary small" type="button" id="btnLimparAssinatura">Limpar assinatura</button>
+
+          <h2>4. Vídeos da Galeria (8 Espaços)</h2>
+          <p class="sub">Selecione os vídeos já gravados na galeria do telemóvel.</p>
+          <div class="grid-videos" id="containerVideos"></div>
+
+          <h2>5. Testemunhas e Dados do Empréstimo</h2>
+          <div class="grid-2">
+            <div>
+              <label for="testemunha1Nome">Nome da Testemunha 1</label>
+              <input type="text" id="testemunha1Nome" placeholder="Nome completo da testemunha 1" />
+            </div>
+            <div>
+              <label for="testemunha1Telefone">Número da Testemunha 1</label>
+              <input type="tel" id="testemunha1Telefone" placeholder="Ex: +258 84 111 1111" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="testemunha2Nome">Nome da Testemunha 2</label>
+              <input type="text" id="testemunha2Nome" placeholder="Nome completo da testemunha 2" />
+            </div>
+            <div>
+              <label for="testemunha2Telefone">Número da Testemunha 2</label>
+              <input type="tel" id="testemunha2Telefone" placeholder="Ex: +258 84 222 2222" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="numDivida">Nº de registo da dívida</label>
+              <input type="text" id="numDivida" placeholder="Ex: DIV-2026-01" />
             </div>
             <div>
               <label for="valor">Valor solicitado (MZN)</label>
@@ -177,27 +295,13 @@
             </div>
           </div>
 
-          <div class="grid-2">
-            <div>
-              <label for="dataEmprestimo">Data do empréstimo</label>
-              <input type="date" id="dataEmprestimo" />
-            </div>
-            <div>
-              <label for="dataVencimento">Data de vencimento</label>
-              <input type="date" id="dataVencimento" />
-            </div>
-          </div>
-
-          <label for="testemunhas">Testemunhas</label>
-          <input type="text" id="testemunhas" placeholder="Nomes das testemunhas" />
+          <label for="dataVencimento">Data de vencimento</label>
+          <input type="date" id="dataVencimento" />
 
           <label for="penhora">Garantia / Penhora e observações</label>
-          <textarea id="penhora" rows="3" placeholder="Descrição do bem em garantia e confirmação do contrato"></textarea>
+          <textarea id="penhora" rows="3" placeholder="Descrição do bem em garantia"></textarea>
 
-          <label for="fotoContrato">Foto do contrato assinado</label>
-          <input type="file" id="fotoContrato" accept="image/*" capture="environment" />
-
-          <button id="btnGuardar" type="submit">Guardar no Firebase</button>
+          <button id="btnGuardar" type="submit">Guardar Cadastro Completo</button>
           <div class="status" id="appStatus"></div>
         </form>
       </div>
@@ -236,13 +340,76 @@
     const db = getFirestore(app);
     const storage = getStorage(app);
 
+    // 8 espaços de vídeo vindos da galeria (sem capture)
+    const containerVideos = document.getElementById("containerVideos");
+    for (let i = 1; i <= 8; i++) {
+      const box = document.createElement("div");
+      box.className = "box";
+      box.innerHTML = `
+        <label for="video${i}">Vídeo ${i} (Galeria)</label>
+        <input type="file" id="video${i}" accept="video/*" />
+      `;
+      containerVideos.appendChild(box);
+    }
+
+    // Assinatura no canvas
+    const canvas = document.getElementById("canvasAssinatura");
+    const ctx = canvas.getContext("2d");
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+
+    let desenhando = false;
+    let temAssinatura = false;
+
+    function posCanvas(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * canvas.width,
+        y: ((clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    function iniciarTraco(e) {
+      e.preventDefault();
+      desenhando = true;
+      temAssinatura = true;
+      const p = posCanvas(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    }
+
+    function moverTraco(e) {
+      if (!desenhando) return;
+      e.preventDefault();
+      const p = posCanvas(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+
+    function pararTraco() { desenhando = false; }
+
+    canvas.addEventListener("pointerdown", iniciarTraco);
+    canvas.addEventListener("pointermove", moverTraco);
+    window.addEventListener("pointerup", pararTraco);
+    canvas.addEventListener("touchstart", iniciarTraco, { passive: false });
+    canvas.addEventListener("touchmove", moverTraco, { passive: false });
+    window.addEventListener("touchend", pararTraco);
+
+    document.getElementById("btnLimparAssinatura").addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      temAssinatura = false;
+    });
+
     const authCard = document.getElementById("authCard");
     const appSection = document.getElementById("appSection");
     const authStatus = document.getElementById("authStatus");
     const appStatus = document.getElementById("appStatus");
     const userLabel = document.getElementById("userLabel");
     const listaRegistos = document.getElementById("listaRegistos");
-    const formRegisto = document.getElementById("formRegisto");
+    const formCadastro = document.getElementById("formCadastro");
 
     function setStatus(el, msg, isError = false) {
       el.textContent = msg;
@@ -257,15 +424,21 @@
         .replaceAll('"', "&quot;");
     }
 
+    async function enviarFicheiro(file, pasta) {
+      if (!file) return "";
+      const nomeSeguro = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const storageRef = ref(storage, `contratos/${auth.currentUser.uid}/${Date.now()}_${pasta}_${nomeSeguro}`);
+      await uploadBytes(storageRef, file);
+      return await getDownloadURL(storageRef);
+    }
+
     document.getElementById("btnLogin").addEventListener("click", async () => {
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
-
       if (!FIREBASE_API_KEY || FIREBASE_API_KEY.startsWith("COLE_AQUI")) {
         setStatus(authStatus, "Falta colar a FIREBASE_API_KEY no index.html.", true);
         return;
       }
-
       setStatus(authStatus, "A autenticar...");
       try {
         await signInWithEmailAndPassword(auth, email, password);
@@ -290,46 +463,65 @@
       }
     });
 
-    formRegisto.addEventListener("submit", async (e) => {
+    formCadastro.addEventListener("submit", async (e) => {
       e.preventDefault();
-
-      const codigoCliente = document.getElementById("codigoCliente").value.trim();
-      const telefone = document.getElementById("telefone").value.trim();
-      const valor = Number(document.getElementById("valor").value);
-      const ficheiro = document.getElementById("fotoContrato").files[0];
-
-      if (!codigoCliente || !telefone || !valor) {
-        setStatus(appStatus, "Preencha código, telefone e valor.", true);
+      if (!temAssinatura) {
+        setStatus(appStatus, "Faça a assinatura do cliente antes de guardar.", true);
         return;
       }
 
-      setStatus(appStatus, "A enviar dados...");
+      setStatus(appStatus, "A enviar fotos, assinatura e vídeos...");
       try {
-        let fotoUrl = "";
-        if (ficheiro) {
-          const nomeSeguro = ficheiro.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-          const caminho = `contratos/${auth.currentUser.uid}/${Date.now()}_${nomeSeguro}`;
-          const storageRef = ref(storage, caminho);
-          await uploadBytes(storageRef, ficheiro);
-          fotoUrl = await getDownloadURL(storageRef);
+        const fotoBIFrenteUrl = await enviarFicheiro(document.getElementById("fotoBIFrente").files[0], "bi_frente");
+        const fotoBIVersoUrl = await enviarFicheiro(document.getElementById("fotoBIVerso").files[0], "bi_verso");
+        const fotoPessoaComBIUrl = await enviarFicheiro(document.getElementById("fotoPessoaComBI").files[0], "pessoa_com_bi");
+        const fotoContratoUrl = await enviarFicheiro(document.getElementById("fotoContrato").files[0], "contrato");
+
+        const blobAssinatura = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+        const assinaturaUrl = await enviarFicheiro(
+          new File([blobAssinatura], "assinatura.png", { type: "image/png" }),
+          "assinatura"
+        );
+
+        const videosUrls = [];
+        for (let i = 1; i <= 8; i++) {
+          const vFile = document.getElementById(`video${i}`).files[0];
+          const url = await enviarFicheiro(vFile, `video_${i}`);
+          videosUrls.push(url);
         }
 
         await addDoc(collection(db, "clientes_scesupporth"), {
-          codigoCliente,
+          numeroBI: document.getElementById("numeroBI").value.trim(),
+          codigoCliente: document.getElementById("codigoCliente").value.trim(),
+          nomeCompleto: document.getElementById("nomeCompleto").value.trim(),
+          apelido: document.getElementById("apelido").value.trim(),
+          dataNascimento: document.getElementById("dataNascimento").value,
+          naturalidade: document.getElementById("naturalidade").value.trim(),
+          localResidencia: document.getElementById("localResidencia").value.trim(),
+          telefone: document.getElementById("telefone").value.trim(),
+          telefoneAlternativo: document.getElementById("telefoneAlternativo").value.trim(),
+          fotoBIFrenteUrl,
+          fotoBIVersoUrl,
+          fotoPessoaComBIUrl,
+          fotoContratoUrl,
+          assinaturaUrl,
+          videosUrls,
+          testemunha1Nome: document.getElementById("testemunha1Nome").value.trim(),
+          testemunha1Telefone: document.getElementById("testemunha1Telefone").value.trim(),
+          testemunha2Nome: document.getElementById("testemunha2Nome").value.trim(),
+          testemunha2Telefone: document.getElementById("testemunha2Telefone").value.trim(),
           numDivida: document.getElementById("numDivida").value.trim(),
-          telefone,
-          valor,
-          dataEmprestimo: document.getElementById("dataEmprestimo").value,
+          valor: Number(document.getElementById("valor").value),
           dataVencimento: document.getElementById("dataVencimento").value,
-          testemunhas: document.getElementById("testemunhas").value.trim(),
           penhora: document.getElementById("penhora").value.trim(),
-          fotoUrl,
           criadoPor: auth.currentUser.email,
           criadoEm: serverTimestamp()
         });
 
-        setStatus(appStatus, "Registo guardado com sucesso.");
-        formRegisto.reset();
+        setStatus(appStatus, "Cadastro completo guardado com sucesso.");
+        formCadastro.reset();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        temAssinatura = false;
         carregarRegistos();
       } catch (err) {
         setStatus(appStatus, "Erro ao guardar: " + err.message, true);
@@ -341,31 +533,21 @@
       try {
         const q = query(collection(db, "clientes_scesupporth"), orderBy("criadoEm", "desc"));
         const snap = await getDocs(q);
-
         if (snap.empty) {
           listaRegistos.textContent = "Sem registos ainda.";
           return;
         }
-
         listaRegistos.innerHTML = "";
         snap.forEach((docSnap) => {
           const d = docSnap.data();
+          const videos = Array.isArray(d.videosUrls) ? d.videosUrls : [];
+          const linksVideos = videos
+            .map((u, idx) => u ? `<a href="${escapeHtml(u)}" target="_blank" rel="noopener">Vídeo ${idx + 1}</a>` : "")
+            .filter(Boolean)
+            .join(" | ");
+
           const div = document.createElement("div");
           div.className = "registro";
           div.innerHTML = `
-            <strong>${escapeHtml(d.codigoCliente || "")}</strong> — ${Number(d.valor || 0)} MZN<br/>
-            Tel: ${escapeHtml(d.telefone || "")} | Dívida: ${escapeHtml(d.numDivida || "-")}<br/>
-            Empréstimo: ${escapeHtml(d.dataEmprestimo || "-")} | Vencimento: ${escapeHtml(d.dataVencimento || "-")}<br/>
-            Testemunhas: ${escapeHtml(d.testemunhas || "-")}<br/>
-            Penhora: ${escapeHtml(d.penhora || "-")}
-            ${d.fotoUrl ? `<img src="${escapeHtml(d.fotoUrl)}" alt="Contrato assinado" />` : ""}
-          `;
-          listaRegistos.appendChild(div);
-        });
-      } catch (err) {
-        listaRegistos.textContent = "Erro ao listar: " + err.message;
-      }
-    }
-  </script>
-</body>
-</html>
+            <strong>${escapeHtml(d.nomeCompleto || "")} ${escapeHtml(d.apelido || "")}</strong> — BI: ${escapeHtml(d.numeroBI || "-")}<br/>
+            Código: ${escapeHtml(d.codigoCliente || "-")} | Tel: ${
